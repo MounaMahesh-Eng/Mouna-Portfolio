@@ -12,7 +12,7 @@ const contentSecurityPolicy = [
   `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
-  `connect-src 'self' ${apiOrigin}`,
+  `connect-src 'self' ${apiOrigin}${process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ? " https://api.web3forms.com" : ""}`,
   "img-src 'self' data: blob:",
   "object-src 'none'",
   "base-uri 'self'",

@@ -8,7 +8,8 @@ The repository is prepared for separate frontend and backend deployments but has
 - Install dependencies from the repository root with `pnpm install --frozen-lockfile`, then build with `pnpm build`. The application output is in `frontend/.next`.
 - Set `NEXT_PUBLIC_API_BASE_URL` **before building** to the public HTTPS API base ending in `/api/v1`, for example `https://api.example.com/api/v1`. Do not use `localhost` or `127.0.0.1` in the published site: those addresses point to each visitor's own device.
 - Redeploy or rebuild the frontend whenever `NEXT_PUBLIC_API_BASE_URL` changes. Do not put private keys in `NEXT_PUBLIC_` variables.
-- The site, project demos and portfolio-based quick answers can be viewed without a backend. The message form, project search, AI model responses and configured AI demonstrations require a reachable backend and the appropriate services.
+- The site, project demos and portfolio-based quick answers can be viewed without a backend. The message form can use Web3Forms directly when configured; project search, AI model responses and configured AI demonstrations require a reachable backend and the appropriate services.
+- For the free Web3Forms option, set `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` to the form identifier before building and leave `NEXT_PUBLIC_API_BASE_URL` unset. The form identifier is visible in the browser. If both variables are set, the contact form uses the backend instead. Web3Forms processes visitor submissions and its free plan has usage limits.
 
 ## Backend
 
@@ -23,7 +24,7 @@ The repository is prepared for separate frontend and backend deployments but has
 ## Before sharing
 
 - Open the published HTTPS URL on an iPhone, an Android phone and a laptop. Check both themes, navigation, résumé preview, project demos and touch controls.
-- If the backend is configured, check project search and submit a contact message from an address you control. Confirm that it reaches the inbox and that Reply-To works; also check database storage if configured. Verify that any model-backed features are configured before presenting them as available.
+- Submit a contact message from an address you control. Confirm that it reaches the inbox and that Reply-To works; also check database storage if using the backend with a database. If the backend is configured, check project search. Verify that any model-backed features are configured before presenting them as available.
 - If a service is unavailable, check its environment values and the browser's network errors. Mobile devices must be able to reach the public HTTPS API URL.
 
 No cloud credentials, database instance, domain, or deployment target was supplied, so production verification and rollback instructions remain pending deployment selection.
