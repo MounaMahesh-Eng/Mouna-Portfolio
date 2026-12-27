@@ -3,6 +3,7 @@
 import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { AgentMotionToggle } from "@/components/section-agents/agent-motion-toggle";
 
 const links = [
   ["home", "Home"], ["about", "About"], ["skills", "Skills"], ["projects", "Projects"],
@@ -43,6 +44,7 @@ export function SiteNavigation() {
     <a className="brand" href="#home" onClick={() => setOpen(false)}>MOUNA<span>.AI</span></a>
     <div ref={menuRef} id="main-navigation-links" className={`nav-links ${open ? "is-open" : ""}`}>
       {links.map(([id, label]) => <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined} onClick={() => setOpen(false)}>{label}</a>)}
+      <AgentMotionToggle />
       <ThemeToggle />
     </div>
     <button ref={toggleRef} className="menu-toggle" type="button" aria-controls="main-navigation-links" aria-expanded={open} aria-label={open ? "Close navigation menu" : "Open navigation menu"} onClick={() => setOpen(!open)}>{open ? <X size={19} /> : <Menu size={19} />}</button>

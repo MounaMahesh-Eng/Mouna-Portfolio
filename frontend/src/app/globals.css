@@ -125,25 +125,18 @@
   :root:not([data-theme="light"]) .nav-links{background:#180f22;border-color:#c9a96266}
 }
 
-/* The portrait tilts with the pointer; activating it turns the photo once. */
-.editorial-portrait{perspective:1100px}
+/* A fixed portrait frame reveals the rotating hologram on interaction. */
 .portrait-control{position:relative;display:block;width:100%;height:100%;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;touch-action:manipulation;color:#fff}
 .portrait-control:focus-visible{outline:3px solid #fff7f0;outline-offset:7px}
 :root:not([data-theme="light"]) .portrait-control:focus-visible{outline-color:#ffe4a0}
-.portrait-tilt,.portrait-rotator{position:relative;display:block;width:100%;height:100%;border-radius:50%;transform-style:preserve-3d}
-.portrait-tilt{transform:rotateX(var(--portrait-x,0deg)) rotateY(var(--portrait-y,0deg));transition:transform .24s ease-out,filter .24s ease-out}
-.portrait-control:hover .portrait-tilt,.portrait-control:focus-visible .portrait-tilt{filter:drop-shadow(0 16px 25px #10071b70);will-change:transform}
-.portrait-tilt::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--shine-x,50%) var(--shine-y,35%),#fff7,transparent 44%);mix-blend-mode:soft-light;transition:opacity .24s}
-.portrait-control:hover .portrait-tilt::after{opacity:.65}
-.portrait-hint{position:absolute;z-index:3;left:50%;bottom:8%;transform:translateX(-50%);max-width:90%;padding:7px 10px;border:1px solid #ffffff60;border-radius:999px;background:#1c1223dd;color:#fff8ed;white-space:nowrap;font:600 9px/1.2 var(--mono);letter-spacing:.04em;pointer-events:none}
-.portrait-hint-touch{display:none}
-@media(hover:none){.portrait-hint-pointer{display:none}.portrait-hint-touch{display:inline}}
-@media(prefers-reduced-motion:reduce){.portrait-tilt{transform:none!important;transition:none}.portrait-tilt::after,.portrait-hint{display:none}.portrait-control{cursor:default}}
-
-/* The background and rim stay fixed while only the masked portrait turns. */
+.portrait-control:disabled{cursor:default}
 .portrait-stage{position:relative;display:block;width:100%;height:100%;overflow:hidden;border-radius:50%;background:radial-gradient(circle at 50% 35%,#e5e9ed,#c2cbd4 85%)}
-.portrait-stage::after{content:"";position:absolute;z-index:2;inset:0;border:6px solid #35236d;border-radius:50%;box-shadow:inset 0 0 0 2px #ffffffaa;pointer-events:none}
+.portrait-stage::after{content:"";position:absolute;z-index:2;inset:0;border:6px solid #fbfbfc;border-radius:50%;pointer-events:none}
 .portrait-person{clip-path:circle(46% at 50% 50%);-webkit-mask-image:url('/images/mouna-portrait-mask.png'),linear-gradient(#000,#000);mask-image:url('/images/mouna-portrait-mask.png'),linear-gradient(#000,#000);-webkit-mask-size:84% 84%,72% 11%;mask-size:84% 84%,72% 11%;-webkit-mask-position:center,center bottom;mask-position:center,center bottom;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.portrait-stage .portrait-hologram{position:absolute;inset:0;display:block;width:100%;height:100%;padding:2%;background:#fbfbfc;opacity:0;pointer-events:none}
+.portrait-stage .portrait-hologram-image{display:block;width:100%;height:100%;border-radius:0;object-fit:contain}
+.portrait-control[data-active="true"] .portrait-hologram{opacity:1}
+@media(prefers-reduced-motion:reduce){.portrait-stage::after,.portrait-stage .portrait-hologram{transition:none}}
 
 /* Keep form fields comfortable on touch screens and prevent iOS focus zoom. */
 @media (max-width: 760px) {

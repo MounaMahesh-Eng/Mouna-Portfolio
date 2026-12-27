@@ -1,54 +1,72 @@
 /* The assistant uses its own theme tokens so it stays readable in both portfolio themes. */
 .assistant-panel {
-  --assistant-bg: #17101f;
-  --assistant-surface: #251a30;
-  --assistant-border: #6b5748;
+  --assistant-surface: rgba(44, 30, 58, .96);
   --assistant-text: #fff4db;
-  --assistant-muted: #d4c3a2;
+  --assistant-muted: #f1e2c6;
   --assistant-accent: #edcf8b;
+  --assistant-bot-bg: rgba(15, 60, 57, .97);
+  --assistant-bot-text: #b6ffe9;
+  --assistant-bot-muted: #d1ffef;
+  --assistant-user-text: #eee6ff;
+  --assistant-message-outline: #100b1a;
   width: min(410px, calc(100vw - 32px));
   height: min(690px, calc(100dvh - 105px));
-  border: 1px solid var(--assistant-border);
+  border: 0;
   border-radius: 18px;
-  background: var(--assistant-bg);
+  background: transparent;
   color: var(--assistant-text);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  pointer-events: none;
 }
 :root[data-theme="light"] .assistant-panel {
-  --assistant-bg: #fffaf5;
-  --assistant-surface: #f5e9dc;
-  --assistant-border: #b19d8e;
-  --assistant-text: #251d1d;
-  --assistant-muted: #64554d;
-  --assistant-accent: #8f301d;
+  --assistant-surface: rgba(255, 250, 245, .96);
+  --assistant-text: #172f38;
+  --assistant-muted: #354e56;
+  --assistant-accent: #075d6a;
+  --assistant-bot-bg: rgba(232, 250, 244, .98);
+  --assistant-bot-text: #005348;
+  --assistant-bot-muted: #174e47;
+  --assistant-user-text: #35218f;
+  --assistant-message-outline: #fff;
 }
-.assistant-panel > header { background: var(--assistant-surface); border-color: var(--assistant-border); padding: 16px; }
+.assistant-panel > header { background: transparent; border: 0; padding: 16px; }
+.assistant-panel > header strong, .assistant-panel > header span { width: fit-content; border-radius: 6px; background: var(--assistant-surface); padding: 2px 6px; }
 .assistant-panel > header strong { color: var(--assistant-text); font-size: 15px; }
 .assistant-panel > header span { color: var(--assistant-muted); font: 11px var(--sans); }
-.assistant-panel > header button { color: var(--assistant-text); width: 38px; height: 38px; }
-.assistant-panel > header button:hover { color: var(--assistant-accent); background: transparent; }
-.assistant-panel .assistant-avatar { width: 40px; height: 40px; background: var(--assistant-bg); color: var(--assistant-accent); }
-.assistant-panel .assistant-messages { flex: 1 1 0; min-height: 0; gap: 10px; padding: 16px; overscroll-behavior: contain; }
-.assistant-panel .chat-message { max-width: 95%; background: var(--assistant-surface); border-radius: 14px 14px 14px 3px; padding: 12px 14px; }
-.assistant-panel .chat-message.user { background: #61412d; border-radius: 14px 14px 3px 14px; }
-:root[data-theme="light"] .assistant-panel .chat-message.user { background: #e6d2c0; }
-.assistant-panel .chat-message p { color: var(--assistant-text); font-size: 13px; line-height: 1.55; }
-.assistant-panel .chat-message small { color: var(--assistant-muted); font: 10px/1.5 var(--sans); }
-.assistant-panel .chat-loading { color: var(--assistant-muted); font: 12px var(--sans); margin: 0; }
-.assistant-suggestions { border-top: 1px solid var(--assistant-border); padding: 10px 14px 0; }
-.assistant-suggestions > span { display: flex; align-items: center; gap: 6px; color: var(--assistant-muted); font: 700 9px var(--sans); letter-spacing: .08em; }
+.assistant-panel > header button { color: var(--assistant-text); width: 38px; height: 38px; border-radius: 50%; background: var(--assistant-surface); }
+.assistant-panel > header button:hover { color: var(--assistant-accent); background: var(--assistant-bot-bg); }
+.assistant-panel .assistant-avatar { width: 64px; height: 64px; flex: 0 0 64px; overflow: hidden; background: #fff; border: 0; }
+.assistant-panel .assistant-avatar picture, .assistant-panel .assistant-avatar img { display: block; width: 100%; height: 100%; }
+.assistant-panel .assistant-avatar img { object-fit: contain; }
+.assistant-panel > header, .assistant-suggestions, .assistant-panel .assistant-compose { pointer-events: auto; }
+.assistant-panel .assistant-messages { flex: 1 1 0; min-height: 0; gap: 10px; padding: 16px; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; pointer-events: auto; }
+.assistant-panel .chat-message { max-width: 95%; background: transparent; color: var(--assistant-bot-text); text-shadow: -1px -1px 0 var(--assistant-message-outline), 1px -1px 0 var(--assistant-message-outline), -1px 1px 0 var(--assistant-message-outline), 1px 1px 0 var(--assistant-message-outline), 0 0 4px var(--assistant-message-outline); padding: 12px 14px; pointer-events: auto; }
+.assistant-panel .chat-message.user { background: transparent; color: var(--assistant-user-text); }
+.assistant-panel .chat-message p { color: inherit; font-size: 14px; font-weight: 600; line-height: 1.6; }
+.assistant-panel .chat-message a { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.assistant-panel .chat-message small { color: var(--assistant-bot-muted); font: 600 11px/1.5 var(--sans); }
+.assistant-panel .chat-message p, .assistant-panel .chat-message small { -webkit-text-stroke: 1px var(--assistant-message-outline); paint-order: stroke fill; }
+.assistant-panel .chat-loading { align-self: flex-start; border-radius: 8px; background: var(--assistant-surface); color: var(--assistant-muted); font: 12px var(--sans); margin: 0; padding: 5px 8px; }
+.assistant-suggestions { border: 0; padding: 10px 14px 0; }
+.assistant-suggestions > span { display: inline-flex; align-items: center; gap: 6px; border-radius: 6px; background: var(--assistant-surface); padding: 3px 6px; color: var(--assistant-muted); font: 700 9px var(--sans); letter-spacing: .08em; }
 .assistant-suggestions > div { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.assistant-suggestions button { border: 1px solid var(--assistant-border); border-radius: 99px; background: transparent; color: var(--assistant-text); padding: 6px 9px; font: 11px/1.3 var(--sans); cursor: pointer; }
-.assistant-suggestions button:hover { border-color: var(--assistant-accent); color: var(--assistant-accent); }
+.assistant-suggestions button { border: 0; border-radius: 99px; background: var(--assistant-surface); color: var(--assistant-text); padding: 6px 9px; font: 11px/1.3 var(--sans); cursor: pointer; }
+.assistant-suggestions button:hover { background: var(--assistant-bot-bg); color: var(--assistant-accent); }
 .assistant-suggestions button:disabled { opacity: .6; cursor: wait; }
 .assistant-panel .assistant-compose { border: 0; padding: 12px 14px 7px; }
-.assistant-panel .assistant-compose input { border: 1px solid var(--assistant-border); border-radius: 9px; background: var(--assistant-surface); color: var(--assistant-text); padding: 11px; font: 13px var(--sans); }
+.assistant-panel .assistant-compose input { border: 0; border-radius: 9px; background: var(--assistant-surface); color: var(--assistant-text); padding: 11px; font: 13px var(--sans); }
 .assistant-panel .assistant-compose input::placeholder { color: var(--assistant-muted); opacity: 1; }
 .assistant-panel .assistant-compose button { width: 40px; height: 40px; flex: 0 0 40px; border-radius: 9px; background: var(--assistant-accent); color: #211524; }
 :root[data-theme="light"] .assistant-panel .assistant-compose button { color: #fff; }
 .assistant-panel .assistant-compose button:hover { background: var(--assistant-accent); color: #211524; }
 :root[data-theme="light"] .assistant-panel .assistant-compose button:hover { color: #fff; }
-.assistant-panel button:focus-visible, .assistant-panel input:focus-visible { outline: 2px solid var(--assistant-accent); outline-offset: 2px; }
-.assistant-disclosure { margin: 0; padding: 0 14px 12px; color: var(--assistant-muted); font: 10px/1.4 var(--sans); }
+.assistant-panel button:focus-visible, .assistant-panel input:focus-visible, .assistant-panel a:focus-visible, .assistant-panel .assistant-messages:focus-visible { outline: 3px solid var(--assistant-accent); outline-offset: 2px; }
+.assistant-launcher:focus-visible { outline: 3px solid #ffe4a0; outline-offset: 2px; }
+:root[data-theme="light"] .assistant-launcher:focus-visible { outline-color: #075d6a; }
+.assistant-panel .assistant-messages:focus-visible { outline-offset: -3px; }
+.assistant-disclosure { align-self: flex-start; margin: 0 14px 12px; padding: 3px 6px; border-radius: 6px; background: var(--assistant-surface); color: var(--assistant-muted); font: 10px/1.4 var(--sans); }
 .assistant-launcher {
   right: max(24px, env(safe-area-inset-right));
   bottom: max(24px, env(safe-area-inset-bottom));
@@ -61,8 +79,11 @@
 }
 @media (hover: none) and (pointer: coarse) {
   .assistant-panel .assistant-compose input { font-size: 16px; }
+  .assistant-panel > header button, .assistant-panel .assistant-compose button { width: 44px; height: 44px; flex: 0 0 44px; }
+  .assistant-suggestions button { min-height: 44px; }
 }
 @media (max-width: 480px) {
+  .assistant-panel .assistant-avatar { width: 54px; height: 54px; flex-basis: 54px; }
   .assistant-launcher { right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); }
   .assistant-panel {
     left: max(8px, env(safe-area-inset-left));
@@ -73,7 +94,12 @@
     bottom: calc(68px + env(safe-area-inset-bottom));
   }
   .assistant-panel .assistant-compose input { font-size: 16px; }
-  .assistant-suggestions button { font-size: 10px; padding: 5px 8px; }
+  .assistant-panel > header { padding: 10px 12px; }
+  .assistant-panel .assistant-messages { padding: 10px 12px; }
+  .assistant-suggestions { flex: 0 1 auto; min-height: 0; max-height: min(25dvh, 160px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .assistant-suggestions button { font-size: 11px; padding: 6px 9px; }
+  .assistant-panel .assistant-compose { padding: 8px 12px 6px; }
+  .assistant-disclosure { margin-bottom: 6px; }
 }
 @media (max-width: 1100px) and (max-height: 500px) {
   .assistant-panel {

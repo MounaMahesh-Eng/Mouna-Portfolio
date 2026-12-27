@@ -1,0 +1,14 @@
+.assistant-panel .chat-message a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.assistant-panel .chat-message a:hover { text-decoration-thickness: 2.5px; }
+.assistant-panel .chat-message a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 2px;
+}

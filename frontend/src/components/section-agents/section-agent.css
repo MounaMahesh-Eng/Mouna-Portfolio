@@ -1,0 +1,62 @@
+.section-agent {
+  --agent-ink: #0d4b6e;
+  --agent-accent: #10a8b2;
+  --agent-soft: #b5e7e5;
+  --agent-paper: #f8fffd;
+  --agent-floor: #1c73971a;
+  position: relative;
+  width: 100%;
+  max-width: 410px;
+  min-width: 0;
+  aspect-ratio: 9 / 5;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 700px;
+  border: 1px solid #197b9440;
+  border-radius: 22px;
+  background: radial-gradient(ellipse at 50% 35%, #e9faf8, #d6edee 75%);
+}
+
+:root:not([data-theme="light"]) .section-agent {
+  --agent-ink: #f0d492;
+  --agent-accent: #e3bd69;
+  --agent-soft: #65496d;
+  --agent-paper: #33223f;
+  --agent-floor: #e9c67618;
+  border-color: #e0bc6c55;
+  background: radial-gradient(ellipse at 50% 35%, #493254, #1d1229 75%);
+}
+
+.section-agent__scene { display: block; width: 100%; height: 100%; transform: rotateX(3deg); }
+.section-agent__orbit { fill: none; stroke: var(--agent-accent); stroke-width: .8; opacity: .25; }
+.section-agent__orbit--outer { stroke-dasharray: 3 8; }
+.section-agent__floor { fill: var(--agent-floor); stroke: var(--agent-accent); stroke-opacity: .3; }
+.section-agent__floor-grid { fill: none; stroke: var(--agent-accent); stroke-width: .7; stroke-opacity: .25; }
+.section-agent__panel { fill: var(--agent-paper); stroke: var(--agent-ink); stroke-width: 1.5; filter: drop-shadow(0 4px 3px #10253c20); }
+.section-agent__soft { fill: var(--agent-soft); }
+.section-agent__line { fill: none; stroke: var(--agent-ink); stroke-width: 2; stroke-linecap: round; opacity: .45; }
+.section-agent__symbol, .section-agent__chart { fill: none; stroke: var(--agent-accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.section-agent__network { fill: none; stroke: var(--agent-accent); stroke-width: 1.5; opacity: .65; }
+.section-agent__node { fill: var(--agent-paper); stroke: var(--agent-accent); stroke-width: 2.5; }
+.section-agent__lens { fill: var(--agent-paper); fill-opacity: .45; stroke: var(--agent-accent); stroke-width: 4; }
+.section-agent__lens-handle { fill: none; stroke: var(--agent-ink); stroke-width: 6; stroke-linecap: round; }
+.section-agent__spark { fill: none; stroke: var(--agent-accent); stroke-width: 2; stroke-linecap: round; }
+.section-agent__shadow { fill: #100d2635; }
+.section-agent__head, .section-agent__body { fill: var(--agent-paper); stroke: var(--agent-ink); stroke-width: 2; }
+.section-agent__face { fill: var(--agent-ink); }
+.section-agent__eye { fill: var(--agent-accent); }
+.section-agent__accent { fill: var(--agent-accent); }
+.section-agent__limb, .section-agent__antenna { fill: none; stroke: var(--agent-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.section-agent__robot { animation: section-agent-bob 3s ease-in-out infinite; }
+.section-agent__arm { transform-origin: center; animation: section-agent-work 2s ease-in-out infinite; }
+.section-agent__float { animation: section-agent-float 5s ease-in-out infinite; }
+.section-agent__spark { animation: section-agent-glint 3s ease-in-out infinite; }
+
+@keyframes section-agent-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes section-agent-work { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-4deg); } }
+@keyframes section-agent-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes section-agent-glint { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .section-agent__robot, .section-agent__arm, .section-agent__float, .section-agent__spark { animation: none; }
+}

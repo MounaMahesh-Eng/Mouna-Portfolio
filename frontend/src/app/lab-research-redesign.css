@@ -43,26 +43,26 @@
   box-shadow: 0 0 0 18px #b4e0e1;
 }
 
-#ai-lab > .eyebrow,
-#research > .eyebrow {
+#ai-lab .section-scene-heading .eyebrow,
+#research .section-scene-heading .eyebrow {
   color: var(--brochure-accent);
   font-weight: 600;
 }
 
-#ai-lab > h2,
-#research > h2 {
+#ai-lab .section-scene-heading h2,
+#research .section-scene-heading h2 {
   max-width: 850px;
   color: var(--brochure-ink);
 }
 
-#ai-lab > h2 span,
-#research > h2 span {
+#ai-lab .section-scene-heading h2 span,
+#research .section-scene-heading h2 span {
   color: var(--brochure-accent);
   background: none;
 }
 
-#ai-lab > .section-copy,
-#research > .section-copy {
+#ai-lab .section-scene-heading .section-copy,
+#research .section-scene-heading .section-copy {
   color: var(--brochure-copy);
   font-size: clamp(14px, 1.15vw, 16px);
   line-height: 1.75;

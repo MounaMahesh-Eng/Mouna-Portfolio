@@ -6,9 +6,9 @@ A personal portfolio for **Mouna Mahesh**, an aspiring software developer and AI
 
 - Responsive layouts for phones, tablets and laptops, with light and dark themes.
 - About, skills, education, projects, AI Lab, research and contact sections.
-- Résumé preview and download, project case studies, and interactive portrait.
+- Résumé preview and download, project case studies, and an interactive hologram portrait using a sequence of supplied images.
 - Two illustrative demos: an automotive showcase and a streaming interface. These are new fictional demos inspired by the BMW and Netflix projects; they are not the original projects or affiliated with either company.
-- A portfolio assistant with local rule-based quick answers. A configured AI provider enables model-generated answers based on the portfolio knowledge files.
+- A portfolio assistant with a hologram avatar and local rule-based quick answers. A configured AI provider enables model-generated answers based on the portfolio knowledge files.
 - A contact form that can deliver notifications through Web3Forms or the optional Gmail backend. The visitor's email is used as the reply-to address.
 - Project search with a keyword fallback and an optional semantic search path using PostgreSQL and pgvector.
 - AI Lab interfaces and API contracts for sentiment analysis, gesture recognition and image classification. **Model runtimes are not included**: these endpoints return an unavailable response until real inference implementations are added.
@@ -66,7 +66,7 @@ The site and demos can be viewed without the backend. The assistant falls back t
 
 ### Running the same portfolio on another laptop
 
-The repository includes the actual website assets: `frontend/public/images/mouna-profile.png`, the portrait mask, and `frontend/public/documents/mouna-resume.pdf`. A clone includes these files; no separate image or résumé upload is needed. The original copies in `portfolio-files/` are local uploads and are not required to run the site.
+The website assets are in `frontend/public/`, including the profile image, hologram animations, assistant avatar, and résumé PDF. The original copies in `portfolio-files/` are local uploads and are not required to run the site.
 
 Install the versions listed below, follow the local setup steps, and start both services. Each browser stores its own theme choice, so choose the same light or dark mode to match another device. The site loads Google Fonts over the internet and uses local fallback fonts if they are unavailable.
 

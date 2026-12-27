@@ -1,59 +1,88 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
-import type { PointerEvent } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+
+const motionQuery = "(prefers-reduced-motion: reduce)";
+const hologramWebp = "/images/mouna-hologram.webp?v=portrait-turnaround-18-100";
+const hologramGif = "/images/mouna-hologram.gif?v=portrait-turnaround-18-100";
+
+function subscribeToMotionPreference(callback: () => void) {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia(motionQuery).matches;
+}
 
 export function InteractivePortrait() {
-  const buttonRef = useRef<HTMLButtonElement>(null);
-  const rotatorRef = useRef<HTMLSpanElement>(null);
-  const spinRef = useRef<Animation | null>(null);
-
-  function resetTilt() {
-    buttonRef.current?.style.removeProperty("--portrait-x");
-    buttonRef.current?.style.removeProperty("--portrait-y");
-    buttonRef.current?.style.removeProperty("--shine-x");
-    buttonRef.current?.style.removeProperty("--shine-y");
-  }
+  const reducedMotion = useSyncExternalStore(subscribeToMotionPreference, prefersReducedMotion, () => true);
+  const [active, setActive] = useState(false);
+  const [started, setStarted] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    function handleMotionChange() {
-      if (motion.matches) {
-        spinRef.current?.cancel();
-        resetTilt();
-      }
-    }
-    motion.addEventListener("change", handleMotionChange);
-    return () => {
-      motion.removeEventListener("change", handleMotionChange);
-      spinRef.current?.cancel();
-    };
-  }, []);
+    if (reducedMotion) return;
+    const image = new window.Image();
+    image.decoding = "async";
+    image.src = hologramWebp;
+  }, [reducedMotion]);
 
-  function tilt(event: PointerEvent<HTMLButtonElement>) {
-    if (event.pointerType === "touch" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const bounds = event.currentTarget.getBoundingClientRect();
-    const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
-    const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
-    event.currentTarget.style.setProperty("--portrait-x", `${((0.5 - y) * 14).toFixed(2)}deg`);
-    event.currentTarget.style.setProperty("--portrait-y", `${((x - 0.5) * 14).toFixed(2)}deg`);
-    event.currentTarget.style.setProperty("--shine-x", `${(x * 100).toFixed(0)}%`);
-    event.currentTarget.style.setProperty("--shine-y", `${(y * 100).toFixed(0)}%`);
+  useEffect(() => {
+    if (active || !started) return;
+    const timer = window.setTimeout(() => {
+      setStarted(false);
+      setLoaded(false);
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [active, started]);
+
+  function play() {
+    if (reducedMotion || failed) return;
+    setStarted(true);
+    setActive(true);
   }
 
-  function spin() {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !rotatorRef.current) return;
-    spinRef.current?.cancel();
-    spinRef.current = rotatorRef.current.animate(
-      [{ transform: "rotateY(0deg)" }, { transform: "rotateY(360deg)" }],
-      { duration: 1200, easing: "cubic-bezier(.22,.65,.25,1)" },
-    );
+  function toggle() {
+    if (reducedMotion || failed) return;
+    setStarted(true);
+    setActive((current) => !current);
   }
 
-  return <><button ref={buttonRef} className="portrait-control" type="button" aria-label="Spin portrait of Mouna Mahesh" onPointerMove={tilt} onPointerLeave={resetTilt} onPointerCancel={resetTilt} onClick={spin}>
-    <span className="portrait-stage"><span className="portrait-tilt"><span ref={rotatorRef} className="portrait-rotator"><Image className="portrait-person" src="/images/mouna-profile.png" alt="Portrait of Mouna Mahesh" width={650} height={650} sizes="(max-width: 760px) 80vw, 43vw" priority /></span></span></span>
-  </button>
-    <span className="portrait-hint" aria-hidden="true"><span className="portrait-hint-pointer">MOVE TO TILT · CLICK TO SPIN</span><span className="portrait-hint-touch">TAP TO SPIN</span></span>
+  const playing = active && !reducedMotion && !failed;
+
+  return <>
+    <button
+      className="portrait-control"
+      type="button"
+      aria-label="Show rotating portrait animation"
+      aria-pressed={playing}
+      disabled={reducedMotion || failed}
+      data-active={playing && loaded ? "true" : "false"}
+      onPointerEnter={(event) => { if (event.pointerType === "mouse" || event.pointerType === "pen") play(); }}
+      onPointerLeave={(event) => { if (event.pointerType === "mouse" || event.pointerType === "pen") setActive(false); }}
+      onPointerCancel={() => setActive(false)}
+      onClick={toggle}
+    >
+      <span className="portrait-stage">
+        <Image className="portrait-person" src="/images/mouna-profile.png" alt="Portrait of Mouna Mahesh" width={650} height={650} sizes="(max-width: 760px) 80vw, 43vw" priority />
+        {started && !reducedMotion && !failed && <picture className="portrait-hologram">
+          <source srcSet={hologramWebp} type="image/webp" />
+          <Image
+            className="portrait-hologram-image"
+            src={hologramGif}
+            alt=""
+            width={307}
+            height={275}
+            unoptimized
+            onLoad={() => setLoaded(true)}
+            onError={() => { setActive(false); setFailed(true); }}
+          />
+        </picture>}
+      </span>
+    </button>
   </>;
 }

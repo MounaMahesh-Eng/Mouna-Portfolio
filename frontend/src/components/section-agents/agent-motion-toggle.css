@@ -1,0 +1,32 @@
+.nav .agent-motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: 600 12px var(--sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.nav .agent-motion-toggle:hover {
+  background: #ffffff18;
+}
+
+.nav .agent-motion-toggle[aria-disabled="true"] {
+  opacity: .8;
+  cursor: default;
+}
+
+@media (max-width: 1100px) {
+  .nav .agent-motion-toggle {
+    align-self: flex-start;
+    margin-top: 8px;
+  }
+}

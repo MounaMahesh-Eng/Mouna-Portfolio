@@ -1,0 +1,105 @@
+.agent-troupe {
+  --troupe-ink: #174e6c;
+  --troupe-accent: #0b9fa8;
+  --troupe-paper: #f7fffd;
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+  transition: opacity .25s ease;
+}
+
+:root:not([data-theme="light"]) .agent-troupe {
+  --troupe-ink: #f0d492;
+  --troupe-accent: #e3bd69;
+  --troupe-paper: #33223f;
+}
+
+/* Keep focused links and inputs easy to see, even when a character passes over them. */
+:root section:focus-within .agent-troupe { opacity: .12; }
+:root[data-agents-paused="true"] .agent-troupe { opacity: .35; }
+
+/* Motion is positioned by the section controller. Hidden until safe space is measured. */
+.agent-troupe__traveller {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60px;
+  height: 64px;
+  visibility: hidden;
+  pointer-events: none;
+}
+.agent-troupe[data-in-view="true"] .agent-troupe__traveller { will-change: transform; }
+
+.agent-troupe__robot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 60px;
+  height: 64px;
+  overflow: visible;
+  opacity: .78;
+  filter: drop-shadow(0 3px 3px #10253c30);
+}
+.agent-troupe__robot--builder { --troupe-accent: #287dba; }
+.agent-troupe__robot--zen { --troupe-accent: #9470ac; }
+.agent-troupe__robot--spark { --troupe-accent: #c48546; }
+:root:not([data-theme="light"]) .agent-troupe__robot--builder { --troupe-accent: #a2c4e6; }
+:root:not([data-theme="light"]) .agent-troupe__robot--zen { --troupe-accent: #c3a1e8; }
+:root:not([data-theme="light"]) .agent-troupe__robot--spark { --troupe-accent: #f0bd76; }
+.agent-troupe__shadow { fill: #100d2630; }
+.agent-troupe__shell { fill: var(--troupe-paper); stroke: var(--troupe-ink); stroke-width: 1.4; }
+.agent-troupe__face { fill: var(--troupe-ink); }
+.agent-troupe__accent { fill: var(--troupe-accent); }
+.agent-troupe__symbol, .agent-troupe__expression, .agent-troupe__detail { fill: none; stroke: var(--troupe-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.agent-troupe__limb, .agent-troupe__antenna { fill: none; stroke: var(--troupe-ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.agent-troupe__prop-background { fill: var(--troupe-paper); stroke: var(--troupe-accent); stroke-width: .8; }
+.agent-troupe__prop-icon { fill: none; stroke: var(--troupe-accent); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+.agent-troupe__prop { animation: troupe-prop 2.4s ease-in-out infinite alternate; }
+.agent-troupe__prop-icon { transform-box: fill-box; transform-origin: center; }
+.agent-troupe--about .agent-troupe__prop-icon { animation: troupe-compass 3.6s ease-in-out infinite; }
+.agent-troupe--skills .agent-troupe__prop-icon { animation: troupe-tool 2.2s ease-in-out infinite; }
+.agent-troupe--projects .agent-troupe__prop-icon { animation: troupe-build 2.6s ease-in-out infinite; }
+.agent-troupe--ai-lab .agent-troupe__prop-icon { animation: troupe-network 2s ease-in-out infinite; }
+.agent-troupe--research .agent-troupe__prop-icon { animation: troupe-search 2.8s ease-in-out infinite; }
+
+/* Walking limbs settle when a character stops beside a section detail. */
+.agent-troupe__resting-limbs { display: none; }
+.agent-troupe__traveller[data-walking="false"] .agent-troupe__moving-limbs { display: none; }
+.agent-troupe__traveller[data-walking="false"] .agent-troupe__resting-limbs { display: inline; }
+.agent-troupe__robot--walk .agent-troupe__leg--left { transform-origin: 17px 48px; animation: troupe-stride .45s ease-in-out infinite alternate; }
+.agent-troupe__robot--walk .agent-troupe__leg--right { transform-origin: 27px 48px; animation: troupe-stride .45s ease-in-out infinite alternate-reverse; }
+.agent-troupe__robot--walk .agent-troupe__arm--left { transform-origin: 13px 37px; animation: troupe-stride .45s ease-in-out infinite alternate-reverse; }
+.agent-troupe__robot--walk .agent-troupe__arm--right { transform-origin: 31px 37px; animation: troupe-stride .45s ease-in-out infinite alternate; }
+.agent-troupe__robot--meditate { animation: troupe-breathe 2.6s ease-in-out infinite; }
+.agent-troupe__robot--exercise .agent-troupe__arm--left { transform-origin: 13px 37px; animation: troupe-stretch-left 1.6s ease-in-out infinite; }
+.agent-troupe__robot--exercise .agent-troupe__arm--right { transform-origin: 31px 37px; animation: troupe-stretch-right 1.6s ease-in-out infinite; }
+
+@keyframes troupe-stride { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+@keyframes troupe-breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes troupe-stretch-left { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(125deg); } }
+@keyframes troupe-stretch-right { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-125deg); } }
+@keyframes troupe-prop { from { opacity: .6; } to { opacity: 1; } }
+@keyframes troupe-compass { 0%, 100% { transform: rotate(-25deg); } 50% { transform: rotate(35deg); } }
+@keyframes troupe-tool { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(18deg); } }
+@keyframes troupe-build { 0%, 100% { transform: scale(.85); } 50% { transform: scale(1); } }
+@keyframes troupe-network { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes troupe-search { 0%, 100% { transform: translate(-.5px, -.5px); } 50% { transform: translate(.5px, .5px); } }
+
+/* The motion control and viewport observer pause at the current animation frame. */
+:root[data-agents-paused="true"] .agent-troupe *,
+.agent-troupe[data-in-view="false"] * { animation-play-state: paused !important; }
+
+@media (max-width: 600px) {
+  .agent-troupe__traveller { width: 47px; height: 50px; }
+  .agent-troupe__robot { width: 47px; height: 50px; opacity: .56; }
+  .agent-troupe__traveller--three, .agent-troupe__traveller--four { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Static agents could obscure the same line of content indefinitely. */
+  .agent-troupe { display: none; }
+  .agent-troupe *, .agent-troupe *::before, .agent-troupe *::after { animation: none !important; }
+}
