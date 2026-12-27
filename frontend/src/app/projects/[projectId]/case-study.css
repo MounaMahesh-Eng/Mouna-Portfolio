@@ -1,0 +1,35 @@
+.case-shell {
+  min-width: 0;
+}
+
+.case-title, .case-facts span, .case-section h2, .case-section p {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .case-title {
+    font-size: clamp(38px, 9vw, 64px);
+    letter-spacing: -0.04em;
+  }
+
+  .case-back {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+@media (max-width: 420px) {
+  .concept-flow {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .concept-flow span {
+    font-size: 10px;
+  }
+
+  .concept-flow i {
+    transform: rotate(90deg);
+  }
+}

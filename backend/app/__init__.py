@@ -1,0 +1,1 @@
+"""MOUNA.AI backend application."""
